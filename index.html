@@ -6,9 +6,10 @@
 <title>softobsessing</title>
 <style>
   :root {
-    --line: #4a4a52;
-    --lit: #e8e8ec;
-    --muted: #93939b;
+    --cream: #faf4e6;
+    --line: #a59f94;         /* 2.40:1 on the cream, same weight the dark outline had */
+    --lit: #000;
+    --muted: #58544a;        /* 6.88:1 — the resting label, warmed toward the paper */
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
   }
 
@@ -19,13 +20,12 @@
   body {
     margin: 0;
     padding: 28px 22px;
-    background: #000;
+    background: var(--cream);
     color: var(--muted);
     font: 500 12px/1.4 var(--mono);
     letter-spacing: .14em;
     display: grid;
     place-items: center;
-    -webkit-font-smoothing: antialiased;
   }
 
   /* Sized for a phone first: a single column that simply centres itself on
