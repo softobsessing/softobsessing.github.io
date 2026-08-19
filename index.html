@@ -8,6 +8,7 @@
   :root {
     --line: #4a4a52;
     --lit: #e8e8ec;
+    --muted: #93939b;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
   }
 
@@ -17,9 +18,9 @@
 
   body {
     margin: 0;
-    padding: 24px;
+    padding: 28px 22px;
     background: #000;
-    color: #93939b;
+    color: var(--muted);
     font: 500 12px/1.4 var(--mono);
     letter-spacing: .14em;
     display: grid;
@@ -27,20 +28,32 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Sized for a phone first: a single column that simply centres itself on
+     anything wider, rather than spreading out. */
   main {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  h1 {
+    margin: 0 0 30px;
+    /* Headings come bold and oversized by default — set it outright. */
+    font: 500 13px/1 var(--mono);
+    letter-spacing: .26em;
+    color: var(--lit);
+    text-align: center;
+  }
+
+  nav {
     display: flex;
-    gap: 28px;
-    flex-wrap: wrap;            /* side by side, stacking when there is no room */
-    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
   }
 
   /* Wireframe: an outline and a word, nothing else. */
   .box {
-    /* An explicit width is what lets aspect-ratio resolve — on its own inside a
-       flex row it would collapse to nothing. */
-    width: clamp(150px, 34vw, 230px);
-    aspect-ratio: 4 / 3;
-    padding: 0 14px;
+    min-height: 64px;
+    padding: 0 18px;
 
     display: grid;
     place-items: center;
@@ -76,8 +89,11 @@
 <body>
 
 <main>
-  <a class="box" href="https://softobsessing.github.io/posematch/">digi</a>
-  <a class="box" href="https://softobsessing.github.io/makeup-mirror/">makeup mirror</a>
+  <h1>softobsessing</h1>
+  <nav>
+    <a class="box" href="https://softobsessing.github.io/posematch/">digi</a>
+    <a class="box" href="https://softobsessing.github.io/makeup-mirror/">makeup mirror</a>
+  </nav>
 </main>
 
 </body>
